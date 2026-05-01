@@ -1,0 +1,19 @@
+
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n_local
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=development
+      - GENERIC_TIMEZONE=America/Argentina/Buenos_Aires # Ajustado a tu zona horaria
+      - TZ=America/Argentina/Buenos_Aires
+    volumes:
+      - ./n8n_data:/home/node/.n8n
+    # Si en el futuro querés usar una base de datos externa como Postgres, 
+    # la agregarías en este mismo archivo.

@@ -1,0 +1,40 @@
+# .gitignore para proyecto n8n + Docker
+# Comentarios en rioplatense, porque estamos aprendiendo, ¿se entiende?
+
+# 1. Datos de n8n: base SQLite, workflows, credenciales (¡NUNCA commitear!)
+n8n_data/
+
+# 2. Archivos de entorno: .env tiene secrets, .env.* son configs locales
+# Solo permitimos .env.example para que otros sepan qué variables necesitan
+.env
+.env.*
+!.env.example
+
+# 3. Archivo de API keys: apibot.txt tiene el token del bot de Telegram
+apibot.txt
+
+# 4. Volúmenes locales de Docker: si montaste carpetas del host, no las commitees
+# (En este proyecto n8n_data ya está arriba, pero por si agregás otros volúmenes)
+# Ejemplo: si tu docker-compose.yml tiene ./mi-volumen:/ruta, agregá mi-volumen/ acá
+
+# 5. Node modules: se instalan con npm/yarn, no van al repo
+node_modules/
+
+# 6. Logs: n8n genera logs, no los queremos en el control de versiones
+*.log
+logs/
+
+# 7. Archivos de sistema operativo
+.DS_Store
+Thumbs.db
+
+# 8. Configuraciones de editores/IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 9. Archivos temporales
+tmp/
+temp/
+*.tmp
